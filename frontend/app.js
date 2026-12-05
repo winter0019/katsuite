@@ -289,3 +289,35 @@ $('#branchForm').addEventListener('submit', async e => {
         showLogin();
     }
 })();
+
+// Mobile navigation menu handler
+window.toggleOpsMenu = function (event) {
+    if (event) event.stopPropagation();
+
+    const appShell = document.getElementById('appShell');
+    const menuButton = document.getElementById('menuToggle');
+
+    if (!appShell) return;
+
+    const isOpen = appShell.classList.toggle('menu-open');
+
+    if (menuButton) {
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute(
+            'aria-label',
+            isOpen ? 'Close navigation menu' : 'Open navigation menu'
+        );
+    }
+};
+
+// Close menu after selecting a navigation item
+document.querySelectorAll('.sidebar .nav-link').forEach(button => {
+    button.addEventListener('click', () => {
+        document.getElementById('appShell')?.classList.remove('menu-open');
+        document.getElementById('menuToggle')?.setAttribute('aria-expanded', 'false');
+        document.getElementById('menuToggle')?.setAttribute(
+            'aria-label',
+            'Open navigation menu'
+        );
+    });
+});
